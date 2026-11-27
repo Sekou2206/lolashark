@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lolashark, grillz sur mesure</title>
+<meta name="description" content="Lolashark, atelier de grillz sur mesure en Centre Bretagne. Devis et commandes en message privé, envoi dans toute la France.">
+<link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Lolashark</a>
+  <nav>
+    <a href="#pieces">Pièces</a>
+    <a href="#campagne">Campagne</a>
+    <a href="#atelier">Atelier</a>
+    <a href="#commander">Commander</a>
+  </nav>
+</header>
+
+<section id="intro" aria-label="Ouverture">
+  <a id="top"></a>
+  <div class="stage">
+    <video id="hero" muted playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true"></video>
+    <div class="hud">
+      <p>( Grillz sur mesure )</p>
+      <p>Faites défiler pour ouvrir</p>
+    </div>
+    <div class="curtain"></div>
+  </div>
+</section>
+
+<main>
+
+<section class="dark idee">
+  <p class="statement"><span class="tag">Idée</span>Nous façonnons des sourires qui restent. Chaque grill part d'une empreinte, se sculpte à la main et se polit jusqu'au miroir, pour une seule bouche.</p>
+  <div class="idee-row">
+    <p class="mini">( Atelier )</p>
+    <figure class="card">
+      <figcaption class="card-top"><span>LOLASHARK</span><span>[Centre Bretagne]</span></figcaption>
+      <img src="media/etoiles-photo.jpg" alt="Grill étoiles posé sur son modèle en plâtre" loading="lazy">
+      <figcaption class="mini">Grillz by Lolashark</figcaption>
+    </figure>
+    <p class="mini side">Ci dessous, les pièces<br>sorties de l'atelier</p>
+  </div>
+</section>
+
+<div class="fade to-white" aria-hidden="true"></div>
+
+<section class="light" id="pieces">
+  <div class="words" role="tablist" aria-label="Filtrer les pièces">
+    <button class="on" data-f="all" role="tab" aria-selected="true">Collection<sup>(07)</sup></button>
+    <button data-f="full" role="tab" aria-selected="false">Full set<sup>(02)</sup></button>
+    <button data-f="top" role="tab" aria-selected="false">Top<sup>(03)</sup></button>
+    <button data-f="canines" role="tab" aria-selected="false">Canines<sup>(02)</sup></button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="mini note">( Toutes les pièces sont réalisées sur devis, selon votre empreinte )</p>
+</section>
+
+<section class="light campagne" id="campagne">
+  <div class="blk b1">
+    <p class="mini">( 01 )</p>
+    <h2>Le Genre de Truc</h2>
+    <p class="small">Un full set 8x8 réalisé spécialement pour Virtualgie, à l'occasion de son clip. Seize dents habillées, pensées pour l'image et pour la scène.</p>
+  </div>
+  <figure class="camp-main"><img src="media/angie-face.jpg" alt="Virtualgie portant le full set Le Genre de Truc" loading="lazy"></figure>
+  <div class="blk b2">
+    <p class="mini">( 02 )</p>
+    <h2>Sur scène</h2>
+    <p class="small">Une teinte sombre qui garde l'éclat du métal poli. Discrète dans l'ombre, saisissante au premier sourire.</p>
+    <button class="link" data-open="full-noir">Voir la pièce</button>
+  </div>
+  <figure class="camp-s1"><img src="media/angie-flou.jpg" alt="Portrait de Virtualgie dans la lumière" loading="lazy"></figure>
+  <figure class="camp-s2"><img src="media/angie-sourire.jpg" alt="Sourire de Virtualgie, visuel du clip" loading="lazy"></figure>
+</section>
+
+<section class="light atelier" id="atelier">
+  <div class="atelier-head">
+    <h2 class="huge">Sur mesure</h2>
+    <p class="statement dark-ink">De l'empreinte au miroir, chaque étape se fait à la main.</p>
+  </div>
+  <ol class="rows">
+    <li><span class="num">1</span><h3>L'échange</h3><p>Vous décrivez votre idée en message privé. Forme, nombre de dents, découpes, lettrage : on dessine la pièce ensemble et vous recevez un devis.</p><img src="media/lettrage.jpg" alt="" loading="lazy"></li>
+    <li><span class="num">2</span><h3>L'empreinte</h3><p>Tout commence par une empreinte de vos dents, coulée en plâtre. C'est elle qui garantit un ajustement juste, sans gêne.</p><img src="media/open-face.jpg" alt="" loading="lazy"></li>
+    <li><span class="num">3</span><h3>Le wax up</h3><p>La pièce est sculptée en cire directement sur le modèle. Vous validez la forme avant que le métal n'entre en jeu.</p><img src="media/canine-vampire.jpg" alt="" loading="lazy"></li>
+    <li><span class="num">4</span><h3>Le miroir</h3><p>La cire laisse place au métal, puis chaque surface est reprise et polie à la main jusqu'au reflet. Envoi possible dans toute la France.</p><img src="media/crocs.jpg" alt="" loading="lazy"></li>
+  </ol>
+</section>
+
+<div class="fade to-black" aria-hidden="true"></div>
+
+<section class="dark commander" id="commander">
+  <p class="statement"><span class="tag">Commander</span>Devis et commandes en message privé. Écrivez avec votre idée et quelques photos de votre sourire, la suite se construit avec vous.</p>
+  <a class="giant" href="https://ig.me/m/lolashark_" target="_blank" rel="noopener">Écrire<span>→</span></a>
+  <div class="facts">
+    <p class="mini">( Atelier )<br><b>Centre Bretagne</b></p>
+    <p class="mini">( Livraison )<br><b>Toute la France</b></p>
+    <p class="mini">( Instagram )<br><a href="https://www.instagram.com/lolashark_/" target="_blank" rel="noopener"><b>@lolashark_</b></a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>Lolashark</span>
+  <span>Grillz sur mesure</span>
+  <span>2026</span>
+</footer>
+
+<dialog id="piece">
+  <div class="dlg">
+    <div class="dlg-media"><video id="dlg-video" muted loop playsinline></video></div>
+    <div class="dlg-info" tabindex="-1" autofocus>
+      <button class="close" id="dlg-close">( Fermer )</button>
+      <p class="mini" id="dlg-line"></p>
+      <h2 id="dlg-name"></h2>
+      <p class="small" id="dlg-desc"></p>
+      <div class="dlg-facts">
+        <p class="mini">( Finition )<br><b id="dlg-finish"></b></p>
+        <p class="mini">( Prix )<br><b>Sur devis</b></p>
+      </div>
+      <a class="btn" href="https://ig.me/m/lolashark_" target="_blank" rel="noopener">Demander un devis</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/site.js"></script>
+<script src="js/hero.js"></script>
+</body>
+</html>
