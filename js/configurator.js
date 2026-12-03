@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
 const T = (k) => (window.lolaT ? window.lolaT(k) : k);
 const canvas = document.getElementById('cr-canvas');
@@ -79,49 +81,39 @@ function tooth(w, h, d, kind, dir) {
   return g;
 }
 
-function glyphTexture(ch) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const x = c.getContext('2d');
-  x.fillStyle = '#000'; x.fillRect(0, 0, 128, 128);
-  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.font = '800 118px "Inter Tight", Helvetica, Arial, sans-serif';
-  x.fillText(ch || 'L', 64, 70);
-  const tex = new THREE.CanvasTexture(c);
-  tex.needsUpdate = true;
-  return tex;
-}
-
 function capMaterial(w, H, dir) {
-  const m = new THREE.MeshPhysicalMaterial(chromeBase);
-  const u = { uMode: { value: 0 }, uW: { value: w }, uH: { value: H }, uDir: { value: dir }, uMask: { value: null } };
+  const m = new THREE.MeshPhysicalMaterial(Object.assign({}, chromeBase, { side: THREE.DoubleSide }));
+  const u = { uMode: { value: 0 }, uW: { value: w }, uH: { value: H }, uDir: { value: dir } };
   m.userData.u = u;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLoc;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLoc = position;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vLoc; uniform int uMode; uniform float uW; uniform float uH; uniform float uDir; uniform sampler2D uMask;`).replace('void main() {', `void main() {
+      varying vec3 vLoc; uniform int uMode; uniform float uW; uniform float uH; uniform float uDir;`).replace('void main() {', `void main() {
       vec2 q = vec2(vLoc.x / (uW * 0.5), ((-vLoc.y * uDir / uH) - 0.52) / 0.42);
       bool front = vLoc.z > 0.0;
-      if (uMode == 1 && front && (q.x * q.x / 0.36 + q.y * q.y / 0.62) < 1.0) discard;
+      float rim = 0.0;
+      float eo = q.x * q.x / 0.26 + q.y * q.y / 0.5;
+      if (uMode == 1 && front && eo < 1.0) discard;
+      if (uMode == 1 && front && eo < 1.32) rim = 1.0;
       if (uMode == 2 && front) {
         float r = length(q * vec2(1.0, 0.85));
         float a = atan(q.x, -q.y);
         float m = 6.2831853 / 5.0;
         float an = abs(mod(a + m * 0.5, m) - m * 0.5) / (m * 0.5);
-        float lim = mix(0.78, 0.34, pow(an, 0.8));
+        float lim = mix(0.66, 0.28, pow(an, 0.8));
         if (r < lim) discard;
+        if (r < lim * 1.16 + 0.03) rim = 1.0;
       }
       if (uMode == 3 && front) {
-        vec2 h = vec2(q.x / 0.62, -q.y / 0.62 + 0.25);
+        vec2 h = vec2(q.x / 0.5, -q.y / 0.5 + 0.25);
         float k = h.x * h.x + h.y * h.y - 1.0;
         if (k * k * k - h.x * h.x * h.y * h.y * h.y < 0.0) discard;
+        vec2 h2 = h / 1.16;
+        float k2 = h2.x * h2.x + h2.y * h2.y - 1.0;
+        if (k2 * k2 * k2 - h2.x * h2.x * h2.y * h2.y * h2.y < 0.0) rim = 1.0;
       }
-      if (uMode == 4) {
-        vec2 st = vec2(q.x * 0.3 + 0.52, q.y * -0.28 + 0.52);
-        float g = (front && st.x > 0.0 && st.x < 1.0 && st.y > 0.0 && st.y < 1.0) ? texture2D(uMask, st).r : 0.0;
-        if (g < 0.5) discard;
-      }`);
+      `).replace('#include <map_fragment>', '#include <map_fragment>\n      if (!gl_FrontFacing) diffuseColor.rgb *= 0.45;\n      if (rim > 0.5) diffuseColor.rgb *= 0.28;');
   };
   m.customProgramCacheKey = () => 'cap';
   return m;
@@ -179,7 +171,7 @@ for (const [name, a] of Object.entries(ARCHES)) {
         mesh.add(fang);
       }
       const quad = name === 'U' ? (side < 0 ? 1 : 2) : (side < 0 ? 4 : 3);
-      const t = { key: `${name}${side < 0 ? 'R' : 'L'}${i}`, arch: name, i, side, h, dir: a.dir, fdi: quad * 10 + i + 1, mesh, cap, capMat, fang, canine: kind === 'canine', style: null, ch: '' };
+      const t = { key: `${name}${side < 0 ? 'R' : 'L'}${i}`, arch: name, i, side, h, w, d, dir: a.dir, letter: null, fdi: quad * 10 + i + 1, mesh, cap, capMat, fang, canine: kind === 'canine', style: null, ch: '' };
       mesh.userData.t = t;
       teeth.push(t);
       if (i <= 2) archPts[name].push({ side, i, p: new THREE.Vector3(x, a.gum - a.dir * 0.2, z + 0.32 * Math.cos(rot)) });
@@ -218,18 +210,42 @@ for (const name of ['U', 'L']) {
 }
 
 const state = { tool: 'full', ch: 'L', bar: { U: false, L: false }, gaps: false };
-const glyphs = new Map();
-const glyph = (ch) => { if (!glyphs.has(ch)) glyphs.set(ch, glyphTexture(ch)); return glyphs.get(ch); };
+const letterMat = new THREE.MeshPhysicalMaterial(Object.assign({}, chromeBase, { roughness: 0.08 }));
+let font = null;
+new FontLoader().load('vendor/fonts/helvetiker_bold.typeface.json', (f) => { font = f; teeth.forEach(apply); scheduleShot(); });
+const letterGeo = new Map();
+function letterGeometry(ch) {
+  if (!letterGeo.has(ch)) {
+    const g = new TextGeometry(ch, { font, size: 1, depth: 0.32, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.05, bevelSegments: 4 });
+    g.computeBoundingBox();
+    const b = g.boundingBox;
+    g.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, -b.min.z);
+    g.computeBoundingBox();
+    letterGeo.set(ch, g);
+  }
+  return letterGeo.get(ch);
+}
 const MODES = { full: 0, open: 1, star: 2, heart: 3, letter: 4 };
 
 function apply(t) {
   t.cap.visible = false;
   if (t.fang) t.fang.visible = false;
-  t.mesh.visible = true;
+  if (t.letter) { t.mesh.remove(t.letter); t.letter = null; }
   if (!t.style) return;
   if (t.style === 'vampire') { t.fang.visible = true; return; }
+  if (t.style === 'letter') {
+    if (!font) return;
+    const g = letterGeometry(t.ch);
+    const b = g.boundingBox;
+    const k = Math.min((t.h * 0.56) / (b.max.y - b.min.y), (t.w * 0.78) / (b.max.x - b.min.x));
+    const m = new THREE.Mesh(g, letterMat);
+    m.scale.set(k, k, k * 0.9);
+    m.position.set(0, -t.dir * t.h * 0.5, t.d * 0.36);
+    t.mesh.add(m);
+    t.letter = m;
+    return;
+  }
   t.capMat.userData.u.uMode.value = MODES[t.style];
-  if (t.style === 'letter') t.capMat.userData.u.uMask.value = glyph(t.ch);
   t.cap.visible = true;
 }
 

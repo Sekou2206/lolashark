@@ -230,7 +230,7 @@
     const lazy = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
         lazy.disconnect();
-        import('./configurator.js?v=202612032223').catch(() => { cr.classList.add('no3d'); });
+        import('./configurator.js?v=202612032232').catch(() => { cr.classList.add('no3d'); });
       }
     }, { rootMargin: '600px 0px' });
     lazy.observe(cr);
