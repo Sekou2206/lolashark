@@ -27,13 +27,13 @@
   const tick = () => {
     shown += (target - shown) * 0.12;
     if (ready) {
-      const t = smooth(0, 0.85, shown) * (duration - 0.05);
+      const t = smooth(0, 0.6, shown) * (duration - 0.05);
       if (Math.abs(video.currentTime - t) > 1 / 30 && !video.seeking) video.currentTime = t;
     }
-    const zoom = (portrait ? 1.75 : 1) + smooth(0.45, 1, shown) * (portrait ? 0.9 : 0.7);
+    const zoom = portrait ? 1.7 : 1;
     video.style.transform = `scale(${zoom})`;
     hud.style.opacity = String(1 - smooth(0.02, 0.15, shown));
-    curtain.style.opacity = String(smooth(0.82, 1, shown));
+    curtain.style.opacity = String(smooth(0.78, 1, shown));
     requestAnimationFrame(tick);
   };
   tick();

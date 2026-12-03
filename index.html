@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <title>Lolashark, grillz sur mesure</title>
 <meta name="description" content="Lolashark, atelier de grillz sur mesure en Centre Bretagne. Devis et commandes en message privé, envoi dans toute la France.">
 <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,21 +14,49 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top">Lolashark</a>
-  <nav>
-    <a href="#pieces">Pièces</a>
-    <a href="#campagne">Campagne</a>
-    <a href="#atelier">Atelier</a>
-    <a href="#commander">Commander</a>
+  <nav class="links">
+    <a href="#pieces" data-i18n="nav.pieces">Pièces</a>
+    <a href="#tarifs" data-i18n="nav.prices">Tarifs</a>
+    <a href="#boutique" data-i18n="nav.shop">Boutique</a>
+    <a href="#clients" data-i18n="nav.clients">Clients</a>
+    <a href="#atelier" data-i18n="nav.atelier">Atelier</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="Langue">
+      <button data-lang="fr">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="es">ES</button>
+    </div>
+    <button class="cart-btn" id="cart-open"><span data-i18n="nav.cart">Panier</span> (<span id="cart-count">0</span>)</button>
+    <button class="menu-btn" id="menu-open" data-i18n="nav.menu">Menu</button>
+  </div>
 </header>
 
-<section id="intro" aria-label="Ouverture">
+<div class="menu" id="menu" hidden>
+  <button class="menu-close" id="menu-close" data-i18n="ui.close">( Fermer )</button>
+  <nav>
+    <a href="#pieces" data-i18n="nav.pieces">Pièces</a>
+    <a href="#tarifs" data-i18n="nav.prices">Tarifs</a>
+    <a href="#boutique" data-i18n="nav.shop">Boutique</a>
+    <a href="#clients" data-i18n="nav.clients">Clients</a>
+    <a href="#atelier" data-i18n="nav.atelier">Atelier</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="langs big" role="group" aria-label="Langue">
+    <button data-lang="fr">FR</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="es">ES</button>
+  </div>
+</div>
+
+<section id="intro" aria-label="Lolashark">
   <a id="top"></a>
   <div class="stage">
     <video id="hero" muted playsinline preload="auto" poster="media/hero.jpg" aria-hidden="true"></video>
     <div class="hud">
-      <p>( Grillz sur mesure )</p>
-      <p>Faites défiler pour ouvrir</p>
+      <p data-i18n="hero.left">( Grillz sur mesure )</p>
+      <p data-i18n="hero.right">Faites défiler pour ouvrir</p>
     </div>
     <div class="curtain"></div>
   </div>
@@ -36,70 +65,191 @@
 <main>
 
 <section class="dark idee">
-  <p class="statement"><span class="tag">Idée</span>Nous façonnons des sourires qui restent. Chaque grill part d'une empreinte, se sculpte à la main et se polit jusqu'au miroir, pour une seule bouche.</p>
+  <p class="statement"><span class="tag" data-i18n="idee.tag">Idée</span><span data-i18n="idee.text">Nous façonnons des sourires qui restent. Chaque grill part d'une empreinte, se sculpte à la main et se polit jusqu'au miroir, pour une seule bouche.</span></p>
   <div class="idee-row">
-    <p class="mini">( Atelier )</p>
+    <p class="mini" data-i18n="idee.atelier">( Atelier )</p>
     <figure class="card">
       <figcaption class="card-top"><span>LOLASHARK</span><span>[Centre Bretagne]</span></figcaption>
-      <img src="media/etoiles-photo.jpg" alt="Grill étoiles posé sur son modèle en plâtre" loading="lazy">
+      <img src="media/etoiles-photo.jpg" alt="" loading="lazy">
       <figcaption class="mini">Grillz by Lolashark</figcaption>
     </figure>
-    <p class="mini side">Ci dessous, les pièces<br>sorties de l'atelier</p>
+    <p class="mini side" data-i18n-html="idee.side">Ci dessous, les pièces<br>sorties de l'atelier</p>
   </div>
 </section>
 
 <div class="fade to-white" aria-hidden="true"></div>
 
 <section class="light" id="pieces">
-  <div class="words" role="tablist" aria-label="Filtrer les pièces">
-    <button class="on" data-f="all" role="tab" aria-selected="true">Collection<sup>(07)</sup></button>
-    <button data-f="full" role="tab" aria-selected="false">Full set<sup>(02)</sup></button>
-    <button data-f="top" role="tab" aria-selected="false">Top<sup>(03)</sup></button>
-    <button data-f="canines" role="tab" aria-selected="false">Canines<sup>(02)</sup></button>
+  <div class="col-head">
+    <div class="words" role="tablist">
+      <button class="on" data-f="all" role="tab" aria-selected="true"><span data-i18n="filter.all">Collection</span><sup>(11)</sup></button>
+      <button data-f="full" role="tab" aria-selected="false"><span>Full set</span><sup>(03)</sup></button>
+      <button data-f="top" role="tab" aria-selected="false"><span>Top</span><sup>(04)</sup></button>
+      <button data-f="canines" role="tab" aria-selected="false"><span data-i18n="filter.canines">Canines</span><sup>(04)</sup></button>
+    </div>
+    <figure class="col-img"><img src="media/etoiles-photo.jpg" alt="" loading="lazy"><figcaption class="mini" data-i18n="col.caption">( Étoiles, top ajouré )</figcaption></figure>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="mini note">( Toutes les pièces sont réalisées sur devis, selon votre empreinte )</p>
+  <p class="mini note" data-i18n="col.note">( Toutes les pièces sont réalisées sur devis, selon votre empreinte )</p>
+</section>
+
+<section class="light tarifs" id="tarifs">
+  <div class="shop-head">
+    <h2 class="huge" data-i18n="pr.title">Tarifs</h2>
+    <p class="statement dark-ink" data-i18n="pr.lead">Grillz chrome, façonnés à la main.</p>
+  </div>
+  <div class="price-cols">
+    <div class="price-col">
+      <p class="mini">( 01 )</p>
+      <h3 data-i18n="pr.g1">À la dent</h3>
+      <ul class="price-list">
+        <li><span data-i18n="pr.tooth">Dent pleine ou open</span><b>60 €</b></li>
+        <li><span data-i18n="pr.vamp">Canine vampire</span><b>70 €</b></li>
+        <li><span data-i18n="pr.gap">Interstices</span><b>50 €</b></li>
+        <li><span data-i18n="pr.toothbar">1 dent pleine ou open avec barre collée</span><b>100 €</b></li>
+      </ul>
+    </div>
+    <div class="price-col">
+      <p class="mini">( 02 )</p>
+      <h3 data-i18n="pr.g2">Les sets</h3>
+      <ul class="price-list">
+        <li><span data-i18n="pr.t4">4 dents</span><b>200 €</b></li>
+        <li><span data-i18n="pr.t6">6 dents</span><b>300 €</b></li>
+        <li><span data-i18n="pr.t8">8 dents</span><b>350 €</b></li>
+        <li><span data-i18n="pr.bar">Barre canine à canine</span><b>200 €</b></li>
+      </ul>
+    </div>
+    <div class="price-col">
+      <p class="mini">( 03 )</p>
+      <h3 data-i18n="pr.g3">Sur devis</h3>
+      <ul class="price-list">
+        <li><span data-i18n="pr.motifs">Motifs, étoile, cœur</span><b data-i18n="pr.q">Devis</b></li>
+        <li><span data-i18n="pr.letters">Lettres et chiffres</span><b data-i18n="pr.q">Devis</b></li>
+      </ul>
+      <div class="kit-line">
+        <div><span class="mini" data-i18n="pr.start">( Pour commencer )</span><p><span data-i18n="pr.kit">Kit de prise d'empreinte</span> <b>10 €</b></p></div>
+        <button class="btn" data-add="kit" data-i18n="shop.add">Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+  <p class="mini soon-note" data-i18n="pr.note">( Tarifs grillz chrome. Chaque pièce est confirmée avec vous avant fabrication. )</p>
+</section>
+
+<section class="light shop" id="boutique">
+  <div class="shop-head">
+    <h2 class="huge" data-i18n="shop.title">Boutique</h2>
+    <p class="statement dark-ink" data-i18n="shop.lead">Commencez votre pièce depuis chez vous.</p>
+  </div>
+  <div class="products" id="products"></div>
+  <p class="mini soon-note" data-i18n="shop.soon">( Maquette : le paiement en ligne arrive bientôt. Les boutons montrent le fonctionnement prévu. )</p>
+  <div class="ecrin">
+    <div class="ecrin-text">
+      <p class="mini" data-i18n="ec.tag">( L'écrin )</p>
+      <h3 data-i18n="ec.h">Présentée dans son écrin.</h3>
+    </div>
+    <figure><img src="media/photos/ecrin-crocs.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/photos/ecrin-canines.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/photos/ecrin-duo.jpg" alt="" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="light clients" id="clients">
+  <div class="clients-head">
+    <h2 class="huge" data-i18n="cl.title">Portés</h2>
+    <p class="statement dark-ink" data-i18n="cl.lead">Sur scène, en studio, au quotidien. Les sourires de celles et ceux qui portent Lolashark.</p>
+  </div>
+  <div class="wall">
+    <figure class="b1x"><img src="media/clients/c01.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c03.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c04.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c08.jpg" alt="" loading="lazy"></figure>
+    <figure class="b2x"><img src="media/clients/c02.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c05.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c09.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c06.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c07.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="media/clients/c10.jpg" alt="" loading="lazy"></figure>
+  </div>
+  <p class="mini soon-note" data-i18n="cl.note">( Photos partagées par nos clients )</p>
 </section>
 
 <section class="light campagne" id="campagne">
   <div class="blk b1">
     <p class="mini">( 01 )</p>
     <h2>Le Genre de Truc</h2>
-    <p class="small">Un full set 8x8 réalisé spécialement pour Virtualgie, à l'occasion de son clip. Seize dents habillées, pensées pour l'image et pour la scène.</p>
+    <p class="small" data-i18n="camp.t1">Un full set 8x8 réalisé spécialement pour Virtualgie, à l'occasion de son clip. Seize dents habillées, pensées pour l'image et pour la scène.</p>
   </div>
-  <figure class="camp-main"><img src="media/angie-face.jpg" alt="Virtualgie portant le full set Le Genre de Truc" loading="lazy"></figure>
+  <figure class="camp-main"><img src="media/angie-face.jpg" alt="Virtualgie, Le Genre de Truc" loading="lazy"></figure>
+  <figure class="camp-s1"><img src="media/angie-flou.jpg" alt="Virtualgie" loading="lazy"></figure>
   <div class="blk b2">
     <p class="mini">( 02 )</p>
-    <h2>Sur scène</h2>
-    <p class="small">Une teinte sombre qui garde l'éclat du métal poli. Discrète dans l'ombre, saisissante au premier sourire.</p>
-    <button class="link" data-open="full-noir">Voir la pièce</button>
+    <h2 data-i18n="camp.h2">Sur scène</h2>
+    <p class="small" data-i18n="camp.t2">Une teinte sombre qui garde l'éclat du métal poli. Discrète dans l'ombre, saisissante au premier sourire.</p>
+    <button class="link" data-open="full-noir" data-i18n="camp.see">Voir la pièce</button>
   </div>
-  <figure class="camp-s1"><img src="media/angie-flou.jpg" alt="Portrait de Virtualgie dans la lumière" loading="lazy"></figure>
-  <figure class="camp-s2"><img src="media/angie-sourire.jpg" alt="Sourire de Virtualgie, visuel du clip" loading="lazy"></figure>
+  <figure class="camp-s2"><img src="media/angie-sourire.jpg" alt="Virtualgie, visuel du clip" loading="lazy"></figure>
 </section>
 
 <section class="light atelier" id="atelier">
   <div class="atelier-head">
-    <h2 class="huge">Sur mesure</h2>
-    <p class="statement dark-ink">De l'empreinte au miroir, chaque étape se fait à la main.</p>
+    <h2 class="huge" data-i18n="atelier.title">Sur mesure</h2>
+    <p class="statement dark-ink" data-i18n="atelier.lead">De l'empreinte au miroir, chaque étape se fait à la main.</p>
   </div>
   <ol class="rows">
-    <li><span class="num">1</span><h3>L'échange</h3><p>Vous décrivez votre idée en message privé. Forme, nombre de dents, découpes, lettrage : on dessine la pièce ensemble et vous recevez un devis.</p><img src="media/lettrage.jpg" alt="" loading="lazy"></li>
-    <li><span class="num">2</span><h3>L'empreinte</h3><p>Tout commence par une empreinte de vos dents, coulée en plâtre. C'est elle qui garantit un ajustement juste, sans gêne.</p><img src="media/open-face.jpg" alt="" loading="lazy"></li>
-    <li><span class="num">3</span><h3>Le wax up</h3><p>La pièce est sculptée en cire directement sur le modèle. Vous validez la forme avant que le métal n'entre en jeu.</p><img src="media/canine-vampire.jpg" alt="" loading="lazy"></li>
-    <li><span class="num">4</span><h3>Le miroir</h3><p>La cire laisse place au métal, puis chaque surface est reprise et polie à la main jusqu'au reflet. Envoi possible dans toute la France.</p><img src="media/crocs.jpg" alt="" loading="lazy"></li>
+    <li><span class="num">1</span><h3 data-i18n="s1.h">L'échange</h3><p data-i18n="s1.p">Vous décrivez votre idée en message privé. Forme, nombre de dents, découpes, lettrage : on dessine la pièce ensemble et vous recevez un devis.</p><img src="media/photos/lk237.jpg" alt="" loading="lazy"></li>
+    <li><span class="num">2</span><h3 data-i18n="s2.h">L'empreinte</h3><p data-i18n="s2.p">Tout commence par une empreinte de vos dents, coulée en plâtre. C'est elle qui garantit un ajustement juste, sans gêne.</p><img src="media/photos/barre-vampire.jpg" alt="" loading="lazy"></li>
+    <li><span class="num">3</span><h3 data-i18n="s3.h">Le wax up</h3><p data-i18n="s3.p">La pièce est sculptée en cire directement sur le modèle. Vous validez la forme avant que le métal n'entre en jeu.</p><img src="media/photos/wax-bleu.jpg" alt="" loading="lazy"></li>
+    <li><span class="num">4</span><h3 data-i18n="s4.h">Le miroir</h3><p data-i18n="s4.p">La cire laisse place au métal, puis chaque surface est reprise et polie à la main jusqu'au reflet. Envoi possible dans toute la France.</p><img src="media/photos/full-chrome.jpg" alt="" loading="lazy"></li>
   </ol>
+  <div class="ba">
+    <div class="ba-text">
+      <p class="mini" data-i18n="ba.tag">( Avant, après )</p>
+      <h3 data-i18n="ba.h">De la cire au métal.</h3>
+      <p class="small" data-i18n="ba.p">Le même lettrage, sculpté en cire bleue sur l'empreinte, puis coulé et poli.</p>
+    </div>
+    <figure><img src="media/photos/avant-cire.jpg" alt="" loading="lazy"><figcaption class="mini" data-i18n="ba.a">( Cire )</figcaption></figure>
+    <figure><img src="media/photos/apres-metal.jpg" alt="" loading="lazy"><figcaption class="mini" data-i18n="ba.b">( Métal )</figcaption></figure>
+  </div>
 </section>
 
 <div class="fade to-black" aria-hidden="true"></div>
 
-<section class="dark commander" id="commander">
-  <p class="statement"><span class="tag">Commander</span>Devis et commandes en message privé. Écrivez avec votre idée et quelques photos de votre sourire, la suite se construit avec vous.</p>
-  <a class="giant" href="https://ig.me/m/lolashark_" target="_blank" rel="noopener">Écrire<span>→</span></a>
+<section class="dark commander" id="contact">
+  <p class="statement"><span class="tag" data-i18n="contact.tag">Contact</span><span data-i18n="contact.lead">Une question, une idée, un devis ? Choisissez comment nous joindre, ou laissez vos coordonnées et nous revenons vers vous.</span></p>
+
+  <div class="channels">
+    <a class="channel" href="tel:" aria-disabled="true" data-demo>
+      <span class="mini" data-i18n="ch.call">( Appeler )</span>
+      <b data-i18n="ch.callv">Numéro à venir</b>
+    </a>
+    <a class="channel" href="https://ig.me/m/lolashark_" target="_blank" rel="noopener">
+      <span class="mini" data-i18n="ch.insta">( Écrire sur Instagram )</span>
+      <b>@lolashark_</b>
+    </a>
+    <a class="channel" href="mailto:" aria-disabled="true" data-demo>
+      <span class="mini" data-i18n="ch.mail">( Envoyer un mail )</span>
+      <b data-i18n="ch.mailv">Adresse à venir</b>
+    </a>
+  </div>
+
+  <form class="form" id="form" novalidate>
+    <h2 class="form-title" data-i18n="form.title">Recevoir plus d'infos</h2>
+    <label><span data-i18n="form.name">Nom</span><input name="name" autocomplete="name" required></label>
+    <label><span data-i18n="form.reach">Téléphone ou email</span><input name="reach" autocomplete="email" required></label>
+    <label><span data-i18n="form.piece">Pièce qui vous intéresse</span>
+      <select name="piece" id="form-piece"></select>
+    </label>
+    <label class="full"><span data-i18n="form.msg">Votre idée</span><textarea name="msg" rows="4"></textarea></label>
+    <div class="form-foot full">
+      <button class="btn invert" type="submit" data-i18n="form.send">Envoyer la demande</button>
+      <p class="mini form-state" id="form-state" role="status"></p>
+    </div>
+  </form>
+
   <div class="facts">
-    <p class="mini">( Atelier )<br><b>Centre Bretagne</b></p>
-    <p class="mini">( Livraison )<br><b>Toute la France</b></p>
-    <p class="mini">( Instagram )<br><a href="https://www.instagram.com/lolashark_/" target="_blank" rel="noopener"><b>@lolashark_</b></a></p>
+    <p class="mini"><span data-i18n="f.atelier">( Atelier )</span><br><b>Centre Bretagne</b></p>
+    <p class="mini"><span data-i18n="f.ship">( Livraison )</span><br><b data-i18n="f.shipv">Toute la France</b></p>
+    <p class="mini"><span>( Instagram )</span><br><a href="https://www.instagram.com/lolashark_/" target="_blank" rel="noopener"><b>@lolashark_</b></a></p>
   </div>
 </section>
 
@@ -107,27 +257,45 @@
 
 <footer class="foot">
   <span>Lolashark</span>
-  <span>Grillz sur mesure</span>
+  <span data-i18n="foot.tag">Grillz sur mesure</span>
   <span>2026</span>
 </footer>
+
+<aside class="drawer" id="cart" hidden aria-label="Panier">
+  <div class="drawer-head">
+    <h2 data-i18n="cart.title">Panier</h2>
+    <button id="cart-close" data-i18n="ui.close">( Fermer )</button>
+  </div>
+  <ul class="cart-list" id="cart-list"></ul>
+  <p class="cart-empty mini" id="cart-empty" data-i18n="cart.empty">( Votre panier est vide )</p>
+  <div class="drawer-foot">
+    <p class="cart-total"><span data-i18n="cart.total">Total</span><b id="cart-sum">Prix à venir</b></p>
+    <button class="btn wide" disabled data-i18n="cart.pay">Paiement bientôt disponible</button>
+    <a class="link" href="#contact" id="cart-contact" data-i18n="cart.alt">Ou demander un devis</a>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="piece">
   <div class="dlg">
     <div class="dlg-media"><video id="dlg-video" muted loop playsinline></video></div>
     <div class="dlg-info" tabindex="-1" autofocus>
-      <button class="close" id="dlg-close">( Fermer )</button>
+      <button class="close" id="dlg-close" data-i18n="ui.close">( Fermer )</button>
       <p class="mini" id="dlg-line"></p>
       <h2 id="dlg-name"></h2>
       <p class="small" id="dlg-desc"></p>
       <div class="dlg-facts">
-        <p class="mini">( Finition )<br><b id="dlg-finish"></b></p>
-        <p class="mini">( Prix )<br><b>Sur devis</b></p>
+        <p class="mini"><span data-i18n="dlg.finish">( Finition )</span><br><b id="dlg-finish"></b></p>
+        <p class="mini"><span data-i18n="dlg.price">( Prix )</span><br><b data-i18n="dlg.quote">Sur devis</b></p>
       </div>
-      <a class="btn" href="https://ig.me/m/lolashark_" target="_blank" rel="noopener">Demander un devis</a>
+      <a class="btn" href="#contact" id="dlg-cta" data-i18n="dlg.cta">Demander un devis</a>
     </div>
   </div>
 </dialog>
 
+<script src="js/i18n.js"></script>
 <script src="js/site.js"></script>
 <script src="js/hero.js"></script>
 </body>
