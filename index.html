@@ -8,7 +8,10 @@
 <meta name="description" content="Lolashark, atelier de grillz sur mesure en Centre Bretagne. Devis et commandes en message privé, envoi dans toute la France.">
 <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=202612032207">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<link rel="stylesheet" href="style.css?v=202612032223">
 </head>
 <body>
 
@@ -17,6 +20,7 @@
   <nav class="links">
     <a href="#pieces" data-i18n="nav.pieces">Pièces</a>
     <a href="#tarifs" data-i18n="nav.prices">Tarifs</a>
+    <a href="#createur" data-i18n="nav.create">Créer</a>
     <a href="#boutique" data-i18n="nav.shop">Boutique</a>
     <a href="#clients" data-i18n="nav.clients">Clients</a>
     <a href="#atelier" data-i18n="nav.atelier">Atelier</a>
@@ -38,6 +42,7 @@
   <nav>
     <a href="#pieces" data-i18n="nav.pieces">Pièces</a>
     <a href="#tarifs" data-i18n="nav.prices">Tarifs</a>
+    <a href="#createur" data-i18n="nav.create">Créer</a>
     <a href="#boutique" data-i18n="nav.shop">Boutique</a>
     <a href="#clients" data-i18n="nav.clients">Clients</a>
     <a href="#atelier" data-i18n="nav.atelier">Atelier</a>
@@ -133,6 +138,67 @@
     </div>
   </div>
   <p class="mini soon-note" data-i18n="pr.note">( Tarifs grillz chrome. Chaque pièce est confirmée avec vous avant fabrication. )</p>
+</section>
+
+<section class="dark createur" id="createur">
+  <div class="cr-head">
+    <h2 class="huge" data-i18n="cr.title">Créer</h2>
+    <p class="statement" data-i18n="cr.lead">Composez votre grill dent par dent. Le prix se calcule en direct.</p>
+  </div>
+  <div class="cr">
+    <div class="cr-stage">
+      <canvas id="cr-canvas" aria-label="Mâchoire 3D"></canvas>
+      <span class="mini cr-side cr-side-r" data-i18n="cr.yourright">( Votre droite )</span>
+      <span class="mini cr-side cr-side-l" data-i18n="cr.yourleft">( Votre gauche )</span>
+      <div class="cr-tip" id="cr-tip" hidden></div>
+      <p class="mini cr-hint"><span data-i18n="cr.hint">( Touchez une dent pour poser le grill. Glissez pour tourner. )</span><br><span data-i18n="cr.mirror">Vue de face, comme si vous vous regardiez : la gauche de l'écran est votre droite.</span></p>
+      <p class="mini cr-loading" data-i18n="cr.loading">( Chargement de la 3D )</p>
+    </div>
+    <div class="cr-panel">
+      <p class="mini" data-i18n="cr.s1">( 1 ) Choisissez un style, puis touchez les dents</p>
+      <div class="cr-tools">
+        <button data-tool="full" aria-pressed="true" data-i18n="cr.t.full">Pleine</button>
+        <button data-tool="open" aria-pressed="false" data-i18n="cr.t.open">Open</button>
+        <button data-tool="star" aria-pressed="false" data-i18n="cr.t.star">Étoile</button>
+        <button data-tool="heart" aria-pressed="false" data-i18n="cr.t.heart">Cœur</button>
+        <button data-tool="letter" aria-pressed="false" data-i18n="cr.t.letter">Lettre</button>
+        <button data-tool="vampire" aria-pressed="false" data-i18n="cr.t.vampire">Canine vampire</button>
+        <button data-tool="erase" aria-pressed="false" data-i18n="cr.t.erase">Gomme</button>
+      </div>
+      <label class="cr-letter" hidden><span data-i18n="cr.char">Lettre ou chiffre</span><input id="cr-char" maxlength="1" value="L" autocomplete="off" inputmode="text"></label>
+      <p class="mini" data-i18n="cr.s2">( 2 ) Raccourcis</p>
+      <div class="cr-presets">
+        <button data-preset="top4">Top 4</button>
+        <button data-preset="top6">Top 6</button>
+        <button data-preset="top8">Top 8</button>
+        <button data-preset="full88">Full 8x8</button>
+        <button data-preset="vamp" data-i18n="cr.p.vamp">Barre vampire</button>
+        <button data-preset="clear" data-i18n="cr.p.clear">Tout effacer</button>
+      </div>
+      <p class="mini" data-i18n="cr.s3">( 3 ) Options</p>
+      <label class="cr-check"><input type="checkbox" id="cr-bar-u"><span><span data-i18n="cr.baru">Barre canine à canine, en haut</span></span><b>200 €</b></label>
+      <label class="cr-check"><input type="checkbox" id="cr-bar-l"><span><span data-i18n="cr.barl">Barre canine à canine, en bas</span></span><b>200 €</b></label>
+      <label class="cr-check"><input type="checkbox" id="cr-gaps"><span data-i18n="cr.gaps">Interstices</span><b>50 €</b></label>
+      <div class="cr-sum">
+        <ul id="cr-lines"></ul>
+        <p class="cr-total"><span data-i18n="cr.estimate">Estimation</span><b id="cr-total">0 €</b></p>
+        <p class="mini cr-devis" id="cr-devis"></p>
+      </div>
+      <div class="cr-detail">
+        <p class="mini" data-i18n="cr.detailc">( Votre grill, dent par dent )</p>
+        <ol id="cr-spec"></ol>
+      </div>
+      <figure class="cr-sheet">
+        <img id="cr-shot" alt="">
+        <figcaption class="mini"><span><span data-i18n="cr.sheetcap">( Fiche envoyée avec votre commande, réf.</span> <b id="cr-ref"></b> )</span><a class="link" id="cr-dl" href="#" download data-i18n="cr.dl">Télécharger la fiche</a></figcaption>
+      </figure>
+      <div class="cr-actions">
+        <button class="btn invert" id="cr-add" data-i18n="shop.add">Ajouter au panier</button>
+        <a class="link" href="#contact" id="cr-quote" data-i18n="custom.cta">Demander un devis</a>
+      </div>
+      <p class="mini cr-note" data-i18n="cr.note">( Estimation selon les tarifs affichés. Le prix final est confirmé avec vous après l'empreinte. )</p>
+    </div>
+  </div>
 </section>
 
 <section class="light shop" id="boutique">
@@ -295,8 +361,8 @@
   </div>
 </dialog>
 
-<script src="js/i18n.js?v=202612032207"></script>
-<script src="js/site.js?v=202612032207"></script>
-<script src="js/hero.js?v=202612032207"></script>
+<script src="js/i18n.js?v=202612032223"></script>
+<script src="js/site.js?v=202612032223"></script>
+<script src="js/hero.js?v=202612032223"></script>
 </body>
 </html>

@@ -16,7 +16,8 @@
   const pick = (v) => (typeof v === 'string' ? v : v[lang] || v.fr);
   let filter = 'all';
   let cart = [];
-  try { cart = JSON.parse(store.get('lola-cart') || '[]').filter((c) => products.some((p) => p.id === c.id)); } catch (e) { cart = []; }
+  try { cart = JSON.parse(store.get('lola-cart') || '[]').filter((c) => c.custom || products.some((p) => p.id === c.id)); } catch (e) { cart = []; }
+  const info = (c) => (c.custom ? { name: c.custom.name, price: c.custom.price, img: c.custom.thumb || c.custom.img || 'media/photos/full-chrome.jpg', note: c.custom.note, sheet: c.custom.img, ref: c.custom.ref } : products.find((x) => x.id === c.id));
 
   const grid = $('#grid');
   const renderGrid = () => {
@@ -69,11 +70,11 @@
     $('#cart-count').textContent = n;
     $('#cart-empty').hidden = n > 0;
     $('#cart-list').innerHTML = cart.map((c) => {
-      const p = products.find((x) => x.id === c.id);
+      const p = info(c);
       return `
       <li>
-        <img src="${p.img}" alt="">
-        <div><b>${esc(pick(p.name))}</b><span class="mini">${esc(p.price ? `${p.price} €` : t('shop.price'))}</span></div>
+        <img src="${p.img && (p.img.startsWith('media/') || p.img.startsWith('data:image/')) ? p.img : ''}" alt="">
+        <div><b>${esc(pick(p.name))}</b><span class="mini">${esc(p.price ? `${p.price} €` : t('shop.price'))}</span>${p.note ? `<span class="mini note-line">${esc(p.note)}</span>` : ''}${p.sheet && p.sheet.startsWith('data:image/') ? `<a class="mini sheet-link" href="${p.sheet}" download="fiche-${esc(p.ref || 'grill')}.jpg">${esc(t('cr.dl'))}</a>` : ''}</div>
         <div class="qty">
           <button data-dec="${c.id}" aria-label="moins">&minus;</button>
           <span>${c.qty}</span>
@@ -82,8 +83,8 @@
         <button class="rm mini" data-rm="${c.id}">${esc(t('cart.remove'))}</button>
       </li>`;
     }).join('');
-    const sum = cart.reduce((s, c) => s + (products.find((x) => x.id === c.id).price || 0) * c.qty, 0);
-    const unknown = cart.some((c) => !products.find((x) => x.id === c.id).price);
+    const sum = cart.reduce((s, c) => s + (info(c).price || 0) * c.qty, 0);
+    const unknown = cart.some((c) => !info(c).price);
     $('#cart-sum').textContent = !n ? t('cart.totalv') : `${sum} €${unknown ? ' ' + t('cart.more') : ''}`;
     store.set('lola-cart', JSON.stringify(cart));
   };
@@ -110,7 +111,9 @@
     renderSelect();
     const st = $('#form-state');
     if (st.dataset.key) st.textContent = t(st.dataset.key);
+    window.dispatchEvent(new Event('lola:lang'));
   };
+  window.lolaT = t;
   $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { applyLang(b.dataset.lang); closeMenu(); }));
 
   $$('.words button').forEach((b) => b.addEventListener('click', () => {
@@ -214,7 +217,24 @@
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closePiece(); });
   dlg.addEventListener('close', () => dv.pause());
 
+  window.lolaToast = notify;
+  window.lolaAddCustom = (item) => {
+    cart.push({ id: `cfg${Date.now()}`, qty: 1, custom: item });
+    renderCart(); openCart();
+  };
+
   applyLang(lang);
+
+  const cr = $('#createur');
+  if (cr) {
+    const lazy = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        lazy.disconnect();
+        import('./configurator.js?v=202612032223').catch(() => { cr.classList.add('no3d'); });
+      }
+    }, { rootMargin: '600px 0px' });
+    lazy.observe(cr);
+  }
 
   const rev = new IntersectionObserver((entries) => {
     for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); }
