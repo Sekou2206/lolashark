@@ -217,6 +217,78 @@
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closePiece(); });
   dlg.addEventListener('close', () => dv.pause());
 
+
+  const OFFERS = window.OFFERS, OPTIONS = window.OPTIONS;
+  const odlg = $('#offer');
+  let offer = null, sel = {};
+  const offerTotal = () => {
+    if (!offer || offer.quote) return 0;
+    return offer.price * (sel.sides === 'both' ? 2 : 1);
+  };
+  const offerSummary = () => offer.opts.map((k) => (k === 'text' ? (sel.text || '').toUpperCase() : t(`ov.${sel[k]}`))).filter(Boolean).join(' ; ');
+  const renderOffer = () => {
+    if (!offer) return;
+    $('#of-name').textContent = t(offer.name);
+    $('#of-crumb').textContent = t(offer.name);
+    const media = $('#of-media');
+    media.classList.toggle('noimg', !offer.img);
+    media.dataset.label = offer.img ? '' : t(offer.name);
+    if (offer.img) $('#of-img').src = offer.img; else $('#of-img').removeAttribute('src');
+    $('#of-price').textContent = offer.quote ? t('pr.q') : `${offerTotal()} €`;
+    $('#of-opts').innerHTML = offer.opts.map((k) => {
+      if (k === 'text') {
+        return `<div class="of-opt"><div class="of-lab"><span>${esc(t('of.text'))}</span></div>
+          <input class="of-text" id="of-text" maxlength="10" autocomplete="off" placeholder="${esc(t('of.textph'))}" value="${esc(sel.text || '')}"></div>`;
+      }
+      const o = OPTIONS[k];
+      return `<div class="of-opt"><div class="of-lab"><span>${esc(t(o.label))}</span><b>${esc(t(`ov.${sel[k]}`))}</b></div>
+        <div class="of-chips">${o.values.map((v) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${sel[k] === v}">${esc(t(`ov.${v}`))}</button>`).join('')}</div></div>`;
+    }).join('');
+    const ti = $('#of-text');
+    if (ti) ti.addEventListener('input', () => { sel.text = ti.value.toUpperCase().replace(/[^A-Z0-9 ]/g, ''); ti.value = sel.text; });
+    $('#of-add').textContent = offer.quote ? t('custom.cta') : t('shop.add');
+  };
+  const openOffer = (id) => {
+    offer = OFFERS[id];
+    if (!offer) return;
+    offer.id = id;
+    sel = {};
+    offer.opts.forEach((k) => { if (OPTIONS[k]) sel[k] = OPTIONS[k].values[0]; });
+    $('#of-kit').checked = !cart.some((c) => c.id === 'kit');
+    renderOffer();
+    if (odlg.showModal) odlg.showModal(); else odlg.setAttribute('open', '');
+  };
+  const closeOffer = () => { if (odlg.close) odlg.close(); else odlg.removeAttribute('open'); };
+  $('#of-opts').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]');
+    if (!b) return;
+    sel[b.dataset.k] = b.dataset.v;
+    renderOffer();
+  });
+  $$('[data-offer]').forEach((el) => {
+    el.addEventListener('click', () => openOffer(el.dataset.offer));
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOffer(el.dataset.offer); } });
+  });
+  $('#of-close').addEventListener('click', closeOffer);
+  $('#of-3d').addEventListener('click', closeOffer);
+  odlg.addEventListener('click', (e) => { if (e.target === odlg) closeOffer(); });
+  $('#of-add').addEventListener('click', () => {
+    if (!offer) return;
+    if (offer.opts.includes('text') && !(sel.text || '').trim()) { notify(t('of.needtext')); $('#of-text').focus(); return; }
+    const summary = offerSummary();
+    if (offer.quote) {
+      const msg = document.querySelector('#form textarea[name=msg]');
+      if (msg) msg.value = `${t(offer.name)} : ${summary}`;
+      closeOffer();
+      location.hash = '#contact';
+      return;
+    }
+    cart.push({ id: `of${Date.now()}`, qty: 1, custom: { name: t(offer.name), price: offerTotal(), img: offer.img || 'media/photos/full-chrome.jpg', note: summary } });
+    if ($('#of-kit').checked && !cart.some((c) => c.id === 'kit')) cart.push({ id: 'kit', qty: 1 });
+    renderCart(); renderProducts(); closeOffer(); openCart();
+  });
+  window.addEventListener('lola:lang', renderOffer);
+
   window.lolaToast = notify;
   window.lolaAddCustom = (item) => {
     cart.push({ id: `cfg${Date.now()}`, qty: 1, custom: item });
@@ -230,7 +302,7 @@
     const lazy = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
         lazy.disconnect();
-        import('./configurator.js?v=202612032232').catch(() => { cr.classList.add('no3d'); });
+        import('./configurator.js?v=202612040947').catch(() => { cr.classList.add('no3d'); });
       }
     }, { rootMargin: '600px 0px' });
     lazy.observe(cr);

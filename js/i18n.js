@@ -1,5 +1,9 @@
 window.I18N = {
   fr: {
+    'of.crumb': 'Tarifs', 'of.arch': 'Dent du haut ou du bas ?', 'of.style': 'Pleine ou open ?', 'of.tooth': 'Quelle dent ?', 'of.side': 'De quel côté ?', 'of.motif': 'Quel motif ?', 'of.text': 'Lettres ou chiffres', 'of.textph': 'Ex. LOLA',
+    'ov.up': 'Haut', 'ov.down': 'Bas', 'ov.full': 'Pleine', 'ov.open': 'Open', 'ov.ic': 'Incisive centrale', 'ov.il': 'Incisive latérale', 'ov.c': 'Canine', 'ov.pm': 'Prémolaire',
+    'ov.r': 'Votre droite', 'ov.l': 'Votre gauche', 'ov.both': 'Les deux', 'ov.star': 'Étoile', 'ov.heart': 'Cœur', 'ov.other': 'Autre',
+    'of.kit': "Ajouter le kit d'empreinte", 'of.kitp': 'Envoyé chez vous pour prendre l\'empreinte de vos dents.', 'of.total': 'Total', 'of.c3d': 'Composer en 3D', 'of.choose': 'Choisir', 'of.needtext': 'Indiquez les lettres ou chiffres souhaités.',
     'cr.yourright': '( Votre droite )', 'cr.yourleft': '( Votre gauche )', 'cr.mirror': "Vue de face, comme si vous vous regardiez : la gauche de l'écran est votre droite.",
     'cr.right': 'droite', 'cr.left': 'gauche', 'cr.n0': 'incisive centrale', 'cr.n1': 'incisive latérale', 'cr.n2': 'canine', 'cr.n3': 'première prémolaire', 'cr.n4': 'deuxième prémolaire',
     'cr.detailc': '( Votre grill, dent par dent )', 'cr.detail': 'Détail dent par dent', 'cr.sheetcap': '( Fiche envoyée avec votre commande, réf.', 'cr.dl': 'Télécharger la fiche',
@@ -52,6 +56,10 @@ window.I18N = {
     'dlg.finish': '( Finition )', 'dlg.price': '( Prix )', 'dlg.quote': 'Sur devis', 'dlg.cta': 'Demander un devis'
   },
   en: {
+    'of.crumb': 'Prices', 'of.arch': 'Top or bottom tooth?', 'of.style': 'Full or open?', 'of.tooth': 'Which tooth?', 'of.side': 'Which side?', 'of.motif': 'Which pattern?', 'of.text': 'Letters or numbers', 'of.textph': 'E.g. LOLA',
+    'ov.up': 'Top', 'ov.down': 'Bottom', 'ov.full': 'Full', 'ov.open': 'Open', 'ov.ic': 'Central incisor', 'ov.il': 'Lateral incisor', 'ov.c': 'Canine', 'ov.pm': 'Premolar',
+    'ov.r': 'Your right', 'ov.l': 'Your left', 'ov.both': 'Both', 'ov.star': 'Star', 'ov.heart': 'Heart', 'ov.other': 'Other',
+    'of.kit': 'Add the impression kit', 'of.kitp': 'Sent to your home to take the impression of your teeth.', 'of.total': 'Total', 'of.c3d': 'Build in 3D', 'of.choose': 'Choose', 'of.needtext': 'Enter the letters or numbers you want.',
     'cr.yourright': '( Your right )', 'cr.yourleft': '( Your left )', 'cr.mirror': 'Front view, as if you were facing yourself: the left of the screen is your right.',
     'cr.right': 'right', 'cr.left': 'left', 'cr.n0': 'central incisor', 'cr.n1': 'lateral incisor', 'cr.n2': 'canine', 'cr.n3': 'first premolar', 'cr.n4': 'second premolar',
     'cr.detailc': '( Your grill, tooth by tooth )', 'cr.detail': 'Tooth by tooth', 'cr.sheetcap': '( Sheet sent with your order, ref.', 'cr.dl': 'Download the sheet',
@@ -104,6 +112,10 @@ window.I18N = {
     'dlg.finish': '( Finish )', 'dlg.price': '( Price )', 'dlg.quote': 'On quote', 'dlg.cta': 'Ask for a quote'
   },
   es: {
+    'of.crumb': 'Precios', 'of.arch': '¿Diente de arriba o de abajo?', 'of.style': '¿Completo u open?', 'of.tooth': '¿Qué diente?', 'of.side': '¿De qué lado?', 'of.motif': '¿Qué motivo?', 'of.text': 'Letras o números', 'of.textph': 'Ej. LOLA',
+    'ov.up': 'Arriba', 'ov.down': 'Abajo', 'ov.full': 'Completo', 'ov.open': 'Open', 'ov.ic': 'Incisivo central', 'ov.il': 'Incisivo lateral', 'ov.c': 'Canino', 'ov.pm': 'Premolar',
+    'ov.r': 'Tu derecha', 'ov.l': 'Tu izquierda', 'ov.both': 'Los dos', 'ov.star': 'Estrella', 'ov.heart': 'Corazón', 'ov.other': 'Otro',
+    'of.kit': 'Añadir el kit de impresión', 'of.kitp': 'Enviado a tu casa para tomar la impresión de tus dientes.', 'of.total': 'Total', 'of.c3d': 'Diseñar en 3D', 'of.choose': 'Elegir', 'of.needtext': 'Indica las letras o números que quieres.',
     'cr.yourright': '( Tu derecha )', 'cr.yourleft': '( Tu izquierda )', 'cr.mirror': 'Vista de frente, como si te miraras: la izquierda de la pantalla es tu derecha.',
     'cr.right': 'derecha', 'cr.left': 'izquierda', 'cr.n0': 'incisivo central', 'cr.n1': 'incisivo lateral', 'cr.n2': 'canino', 'cr.n3': 'primer premolar', 'cr.n4': 'segundo premolar',
     'cr.detailc': '( Tu grill, diente por diente )', 'cr.detail': 'Diente por diente', 'cr.sheetcap': '( Ficha enviada con tu pedido, ref.', 'cr.dl': 'Descargar la ficha',
@@ -191,6 +203,10 @@ window.PIECES = [
     line: { fr: 'Full set ajouré', en: 'Open full set', es: 'Full set calado' },
     finish: { fr: 'Argenté, poli miroir', en: 'Silver, mirror polished', es: 'Plateado, pulido espejo' },
     desc: { fr: 'Seize dents ajourées, haut et bas. Seul le contour du métal reste, la dent apparaît au centre.', en: 'Sixteen open teeth, top and bottom. Only the metal outline remains, the tooth shows in the center.', es: 'Dieciséis dientes calados, arriba y abajo. Solo queda el contorno del metal y el diente se ve en el centro.' } },
+  { id: 'motif-unique', cat: 'top', name: { fr: 'Motif Unique', en: 'Single Motif', es: 'Motivo Único' },
+    line: { fr: 'Une dent, étoile ajourée', en: 'One tooth, open star', es: 'Un diente, estrella calada' },
+    finish: { fr: 'Argenté, poli miroir', en: 'Silver, mirror polished', es: 'Plateado, pulido espejo' },
+    desc: { fr: "Une seule dent habillée d'un motif découpé, ici une étoile. Le motif se choisit avec vous.", en: 'A single tooth dressed with a cut out motif, here a star. The motif is chosen with you.', es: 'Un solo diente con un motivo recortado, aquí una estrella. El motivo se elige contigo.' } },
   { id: 'dent-open', cat: 'top', img: true, name: { fr: 'Dent Open', en: 'Open Tooth', es: 'Diente Open' },
     line: { fr: 'Une dent ajourée', en: 'One open tooth', es: 'Un diente calado' },
     finish: { fr: 'Argenté, poli miroir', en: 'Silver, mirror polished', es: 'Plateado, pulido espejo' },
@@ -209,10 +225,28 @@ window.PRODUCTS = [
   { id: 'kit', img: 'media/open-face.jpg', buy: true, price: 10,
     name: { fr: "Kit d'empreinte", en: 'Impression kit', es: 'Kit de impresión' },
     desc: { fr: "Tout le nécessaire pour prendre l'empreinte de vos dents chez vous, avec un guide simple. Vous nous la renvoyez, on s'occupe du reste.", en: 'Everything you need to take your teeth impression at home, with a simple guide. Send it back, we handle the rest.', es: 'Todo lo necesario para tomar la impresión de tus dientes en casa, con una guía sencilla. Nos la devuelves y nosotros hacemos el resto.' } },
-  { id: 'maquette', img: 'media/hero.jpg', buy: true,
-    name: { fr: 'Maquette 3D', en: '3D preview', es: 'Maqueta 3D' },
-    desc: { fr: 'Votre grill modélisé en 3D avant la fabrication, pour valider chaque détail : formes, découpes, lettrage.', en: 'Your grill modeled in 3D before production, to approve every detail: shapes, cutouts, lettering.', es: 'Tu grill modelado en 3D antes de fabricarlo, para validar cada detalle: formas, calados, letras.' } },
   { id: 'surmesure', img: 'media/full-noir.jpg', buy: false,
     name: { fr: 'Grill sur mesure', en: 'Custom grill', es: 'Grill a medida' },
     desc: { fr: 'Full set, top, canines ou lettrage. La pièce finale se décide ensemble, sur devis.', en: 'Full set, top, fangs or lettering. The final piece is decided together, on quote.', es: 'Full set, top, colmillos o letras. La pieza final se decide juntos, bajo presupuesto.' } }
 ];
+
+window.OFFERS = {
+  dent: { name: 'pr.tooth', price: 60, img: 'media/tarifs/dent.jpg', opts: ['arch', 'style', 'tooth', 'side'] },
+  vamp: { name: 'pr.vamp', price: 70, img: 'media/canine-vampire.jpg', opts: ['arch', 'sides'] },
+  t4: { name: 'pr.t4', price: 200, img: 'media/tarifs/4-dents.jpg', opts: ['arch', 'style'] },
+  t6: { name: 'pr.t6', price: 300, img: 'media/tarifs/6-dents.jpg', opts: ['arch', 'style'] },
+  t8: { name: 'pr.t8', price: 350, img: 'media/crocs.jpg', opts: ['arch', 'style'] },
+  bar: { name: 'pr.bar', price: 200, img: 'media/barre-vampire.jpg', opts: ['arch'] },
+  motifs: { name: 'pr.motifs', price: 0, quote: true, img: 'media/motif-unique.jpg', opts: ['arch', 'motif'] },
+  letters: { name: 'pr.letters', price: 0, quote: true, img: 'media/photos/apres-metal.jpg', opts: ['arch', 'text'] },
+  gaps: { name: 'pr.gap', price: 50, img: null, opts: ['arch'] },
+  toothbar: { name: 'pr.toothbar', price: 100, img: null, opts: ['arch', 'style', 'tooth', 'side'] }
+};
+window.OPTIONS = {
+  arch: { label: 'of.arch', values: ['up', 'down'] },
+  style: { label: 'of.style', values: ['full', 'open'] },
+  tooth: { label: 'of.tooth', values: ['ic', 'il', 'c', 'pm'] },
+  side: { label: 'of.side', values: ['r', 'l'] },
+  sides: { label: 'of.side', values: ['r', 'l', 'both'] },
+  motif: { label: 'of.motif', values: ['star', 'heart', 'other'] }
+};

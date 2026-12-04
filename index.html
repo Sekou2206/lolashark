@@ -11,7 +11,7 @@
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
 </script>
-<link rel="stylesheet" href="style.css?v=202612032232">
+<link rel="stylesheet" href="style.css?v=202612040947">
 </head>
 <body>
 
@@ -87,9 +87,9 @@
 <section class="light" id="pieces">
   <div class="col-head">
     <div class="words" role="tablist">
-      <button class="on" data-f="all" role="tab" aria-selected="true"><span data-i18n="filter.all">Collection</span><sup>(11)</sup></button>
+      <button class="on" data-f="all" role="tab" aria-selected="true"><span data-i18n="filter.all">Collection</span><sup>(12)</sup></button>
       <button data-f="full" role="tab" aria-selected="false"><span>Full set</span><sup>(03)</sup></button>
-      <button data-f="top" role="tab" aria-selected="false"><span>Top</span><sup>(04)</sup></button>
+      <button data-f="top" role="tab" aria-selected="false"><span>Top</span><sup>(05)</sup></button>
       <button data-f="canines" role="tab" aria-selected="false"><span data-i18n="filter.canines">Canines</span><sup>(04)</sup></button>
     </div>
     <figure class="col-img"><img src="media/etoiles-photo.jpg" alt="" loading="lazy"><figcaption class="mini" data-i18n="col.caption">( Étoiles, top ajouré )</figcaption></figure>
@@ -103,38 +103,20 @@
     <h2 class="huge" data-i18n="pr.title">Tarifs</h2>
     <p class="statement dark-ink" data-i18n="pr.lead">Grillz chrome, façonnés à la main.</p>
   </div>
-  <div class="price-cols">
-    <div class="price-col">
-      <p class="mini">( 01 )</p>
-      <h3 data-i18n="pr.g1">À la dent</h3>
-      <ul class="price-list">
-        <li><span data-i18n="pr.tooth">Dent pleine ou open</span><b>60 €</b></li>
-        <li><span data-i18n="pr.vamp">Canine vampire</span><b>70 €</b></li>
-        <li><span data-i18n="pr.gap">Interstices</span><b>50 €</b></li>
-        <li><span data-i18n="pr.toothbar">1 dent pleine ou open avec barre collée</span><b>100 €</b></li>
-      </ul>
-    </div>
-    <div class="price-col">
-      <p class="mini">( 02 )</p>
-      <h3 data-i18n="pr.g2">Les sets</h3>
-      <ul class="price-list">
-        <li><span data-i18n="pr.t4">4 dents</span><b>200 €</b></li>
-        <li><span data-i18n="pr.t6">6 dents</span><b>300 €</b></li>
-        <li><span data-i18n="pr.t8">8 dents</span><b>350 €</b></li>
-        <li><span data-i18n="pr.bar">Barre canine à canine</span><b>200 €</b></li>
-      </ul>
-    </div>
-    <div class="price-col">
-      <p class="mini">( 03 )</p>
-      <h3 data-i18n="pr.g3">Sur devis</h3>
-      <ul class="price-list">
-        <li><span data-i18n="pr.motifs">Motifs, étoile, cœur</span><b data-i18n="pr.q">Devis</b></li>
-        <li><span data-i18n="pr.letters">Lettres et chiffres</span><b data-i18n="pr.q">Devis</b></li>
-      </ul>
-      <div class="kit-line">
-        <div><span class="mini" data-i18n="pr.start">( Pour commencer )</span><p><span data-i18n="pr.kit">Kit de prise d'empreinte</span> <b>10 €</b></p></div>
-        <button class="btn" data-add="kit" data-i18n="shop.add">Ajouter au panier</button>
-      </div>
+  <div class="price-grid">
+    <figure class="pcard" data-offer="dent" tabindex="0" role="button"><div class="pimg"><img src="media/tarifs/dent.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.tooth">Dent pleine ou open</span><b>60 €</b></figcaption></figure>
+    <figure class="pcard" data-offer="vamp" tabindex="0" role="button"><div class="pimg"><img src="media/canine-vampire.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.vamp">Canine vampire</span><b>70 €</b></figcaption></figure>
+    <figure class="pcard" data-offer="t4" tabindex="0" role="button"><div class="pimg"><img src="media/tarifs/4-dents.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.t4">4 dents</span><b>200 €</b></figcaption></figure>
+    <figure class="pcard" data-offer="t6" tabindex="0" role="button"><div class="pimg"><img src="media/tarifs/6-dents.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.t6">6 dents</span><b>300 €</b></figcaption></figure>
+    <figure class="pcard" data-offer="t8" tabindex="0" role="button"><div class="pimg"><img src="media/crocs.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.t8">8 dents</span><b>350 €</b></figcaption></figure>
+    <figure class="pcard" data-offer="bar" tabindex="0" role="button"><div class="pimg"><img src="media/barre-vampire.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.bar">Barre canine à canine</span><b>200 €</b></figcaption></figure>
+    <figure class="pcard" data-offer="motifs" tabindex="0" role="button"><div class="pimg"><img src="media/motif-unique.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.motifs">Motifs, étoile, cœur</span><b class="q" data-i18n="pr.q">Devis</b></figcaption></figure>
+    <figure class="pcard" data-offer="letters" tabindex="0" role="button"><div class="pimg"><img src="media/photos/apres-metal.jpg" alt="" loading="lazy"></div><figcaption><span data-i18n="pr.letters">Lettres et chiffres</span><b class="q" data-i18n="pr.q">Devis</b></figcaption></figure>
+    <div class="pcard ptext" data-offer="gaps" tabindex="0" role="button"><span data-i18n="pr.gap">Interstices</span><b>50 €</b></div>
+    <div class="pcard ptext" data-offer="toothbar" tabindex="0" role="button"><span data-i18n="pr.toothbar">1 dent pleine ou open avec barre collée</span><b>100 €</b></div>
+    <div class="kit-line">
+      <div><span class="mini" data-i18n="pr.start">( Pour commencer )</span><p><span data-i18n="pr.kit">Kit de prise d'empreinte</span> <b>10 €</b></p></div>
+      <button class="btn" data-add="kit" data-i18n="shop.add">Ajouter au panier</button>
     </div>
   </div>
   <p class="mini soon-note" data-i18n="pr.note">( Tarifs grillz chrome. Chaque pièce est confirmée avec vous avant fabrication. )</p>
@@ -344,6 +326,23 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<dialog id="offer" class="offer-dlg">
+  <div class="of">
+    <div class="of-media" id="of-media"><img id="of-img" alt=""></div>
+    <div class="of-body" tabindex="-1" autofocus>
+      <div class="of-top"><p class="mini"><span data-i18n="of.crumb">Tarifs</span> / <span id="of-crumb"></span></p><button class="close" id="of-close" data-i18n="ui.close">( Fermer )</button></div>
+      <h2 id="of-name"></h2>
+      <p class="of-price" id="of-price"></p>
+      <div id="of-opts"></div>
+      <label class="of-kit"><input type="checkbox" id="of-kit" checked><span><b data-i18n="of.kit">Ajouter le kit d'empreinte</b><small data-i18n="of.kitp">Envoyé chez vous pour prendre l'empreinte de vos dents.</small></span><em>+10 €</em></label>
+      <div class="of-actions">
+        <button class="btn invert" id="of-add" data-i18n="shop.add">Ajouter au panier</button>
+        <a class="link" href="#createur" id="of-3d" data-i18n="of.c3d">Composer en 3D</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="piece">
   <div class="dlg">
     <div class="dlg-media"><video id="dlg-video" muted loop playsinline></video></div>
@@ -361,8 +360,8 @@
   </div>
 </dialog>
 
-<script src="js/i18n.js?v=202612032232"></script>
-<script src="js/site.js?v=202612032232"></script>
-<script src="js/hero.js?v=202612032232"></script>
+<script src="js/i18n.js?v=202612040947"></script>
+<script src="js/site.js?v=202612040947"></script>
+<script src="js/hero.js?v=202612040947"></script>
 </body>
 </html>
